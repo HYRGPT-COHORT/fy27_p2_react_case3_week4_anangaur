@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom'
+import { formatCurrency } from '../utils/formatting'
+import { ProductImage } from './ProductImage'
+export function ProductCard({ product, category, onAdd, busy }) { const stock = product.available_quantity > 0; return <article className="card"><div className="image"><ProductImage source={product.product_url} name={product.name} /></div><div className="body"><p className="eyebrow">{category}</p><h2>{product.name}</h2><p>{product.description?.trim() || 'No description available'}</p><strong>{formatCurrency(product.price)}</strong><p className={stock ? 'stock' : 'out'}>{stock ? `${product.available_quantity} available` : 'Out of Stock'}</p><div className="actions"><button disabled={!stock || busy} onClick={() => onAdd(product)}>{busy ? 'Adding...' : 'Add to Cart'}</button><Link className="secondary-button" to={`/products/${product.id}`}>View Details</Link></div></div></article> }

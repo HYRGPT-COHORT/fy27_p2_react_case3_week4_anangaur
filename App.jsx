@@ -1,0 +1,13 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import { CartProvider } from './context/CartContext'
+import { Layout } from './components/Layout'
+import { ProtectedRoute } from './components/ProtectedRoute'
+import { CatalogPage } from './pages/CatalogPage'
+import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
+import { ProductDetailsPage } from './pages/ProductDetailsPage'
+import { CartPage } from './pages/CartPage'
+import { OrdersPage } from './pages/OrdersPage'
+import { OrderDetailsPage } from './pages/OrderDetailsPage'
+export default function App() { return <BrowserRouter><AuthProvider><CartProvider><Routes><Route element={<Layout />}><Route index element={<CatalogPage />} /><Route path="login" element={<LoginPage />} /><Route path="register" element={<RegisterPage />} /><Route path="products/:productId" element={<ProductDetailsPage />} /><Route element={<ProtectedRoute />}><Route path="cart" element={<CartPage />} /><Route path="orders" element={<OrdersPage />} /><Route path="orders/:orderId" element={<OrderDetailsPage />} /></Route></Route></Routes></CartProvider></AuthProvider></BrowserRouter> }
